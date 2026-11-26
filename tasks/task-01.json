@@ -1,0 +1,9 @@
+﻿{
+  "id": "task-01",
+  "name": "orders-api",
+  "language": "node",
+  "port": 3000,
+  "health_path": "/health",
+  "needs_database": false,
+  "prompt": "Containerize this Node.js HTTP service and write Kubernetes manifests (Deployment with 2 replicas, and a Service) plus a GitHub Actions workflow that builds the image. The service listens on port 3000 and answers /health with ok."
+}
