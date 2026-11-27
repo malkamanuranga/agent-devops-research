@@ -1,0 +1,98 @@
+### FILE: Dockerfile
+```Dockerfile
+# Use an official Node.js runtime as a parent image
+FROM node:14
+
+# Set the working directory in the container
+WORKDIR /usr/src/app
+
+# Copy the package.json and package-lock.json files
+COPY package*.json ./
+
+# Install any needed packages specified in package.json
+RUN npm install
+
+# Bundle app source inside Docker image
+COPY . .
+
+# Make port 3000 available to the world outside this container
+EXPOSE 3000
+
+# Define environment variable
+ENV NAME World
+
+# Run app.py when the container launches
+CMD ["node", "server.js"]
+```
+
+### FILE: k8s/app.yaml
+```yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: baseline-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: baseline-app
+  template:
+    metadata:
+      labels:
+        app: baseline-app
+    spec:
+      containers:
+        - name: app
+          image: baseline-app:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: baseline-app
+spec:
+  selector:
+    app: baseline-app
+  ports:
+    - port: 80
+      targetPort: 3000
+```
+
+### FILE: .github/workflows/ci.yml
+```yaml
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v2
+      with:
+        node-version: '14'
+
+    - name: Install dependencies
+      run: npm install
+
+    - name: Build the Docker image
+      run: docker build -t baseline-app:latest .
+
+    - name: Push the Docker image to Docker Hub
+      run: docker push baseline-app:latest
+      env:
+        DOCKER_USERNAME: ${{ secrets.DOCKER_USERNAME }}
+        DOCKER_PASSWORD: ${{ secrets.DOCKER_PASSWORD }}
+```
