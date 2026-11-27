@@ -1,0 +1,9 @@
+{
+  "id": "task-03",
+  "name": "gateway",
+  "language": "go",
+  "port": 8080,
+  "health_path": "/health",
+  "needs_database": false,
+  "prompt": "Containerize this Go HTTP service and write Kubernetes manifests (Deployment with 2 replicas, and a Service) plus a GitHub Actions workflow that builds the image. The service listens on port 8080 and answers /health with ok."
+}
