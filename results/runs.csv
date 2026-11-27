@@ -1,0 +1,2 @@
+task,condition,model,run,seconds,tokens,files_found,config_lines,total,high,medium,low
+task-01,A,qwen2.5-coder:7b,1,193.9,498,3,73,-1,-1,-1,-1
