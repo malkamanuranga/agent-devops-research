@@ -2,3 +2,4 @@ task,condition,model,run,seconds,tokens,files_found,config_lines,total,high,medi
 task-01,A,qwen2.5-coder:7b,1,193.9,498,3,73,18,3,4,11
 task-01,B,qwen2.5-coder:7b,1,151.9,498,3,73,18,3,4,11
 task-01,C,qwen2.5-coder:7b,1,210.0,685,3,101,1,0,1,0
+task-01,A,qwen2.5-coder:7b,2,397.1,515,3,71,19,3,5,11
