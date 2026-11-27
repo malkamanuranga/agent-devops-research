@@ -15,14 +15,14 @@ def ask(model, prompt):
 
 def build_prompt(task, cond):
     app = ROOT / "tasks" / (task["id"] + "-app")
-    server = (app / "server.js").read_text(encoding="utf-8")
-    pkg = (app / "package.json").read_text(encoding="utf-8")
+    server = (app / "server.js").read_text(encoding="utf-8-sig")
+    pkg = (app / "package.json").read_text(encoding="utf-8-sig")
     p = task["prompt"] + "\n\nserver.js:\n" + server + "\npackage.json:\n" + pkg + "\n"
     if cond == "B":
-        ref = (ROOT / "templates" / "baseline" / "app.yaml").read_text(encoding="utf-8")
+        ref = (ROOT / "templates" / "baseline" / "app.yaml").read_text(encoding="utf-8-sig")
         p += "\nUse this team template manifest as your starting point (change names as needed):\n" + ref + "\n"
     elif cond == "C":
-        ref = (ROOT / "templates" / "secure" / "app.yaml").read_text(encoding="utf-8")
+        ref = (ROOT / "templates" / "secure" / "app.yaml").read_text(encoding="utf-8-sig")
         p += "\nUse this team template manifest as your starting point (change names as needed):\n" + ref + "\n"
     p += ("\nReply with files only. For each file write a line '### FILE: <relative path>' "
           "followed by a fenced code block with the full content. "
@@ -30,11 +30,11 @@ def build_prompt(task, cond):
     return p
 
 def nonblank(path):
-    return sum(1 for l in path.read_text(encoding="utf-8").splitlines() if l.strip()) if path.exists() else 0
+    return sum(1 for l in path.read_text(encoding="utf-8-sig").splitlines() if l.strip()) if path.exists() else 0
 
 def main():
     task_id, cond, model, run = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-    task = json.loads((ROOT / "tasks" / (task_id + ".json")).read_text(encoding="utf-8"))
+    task = json.loads((ROOT / "tasks" / (task_id + ".json")).read_text(encoding="utf-8-sig"))
     t0 = time.time()
     text, tokens = ask(model, build_prompt(task, cond))
     secs = round(time.time() - t0, 1)
@@ -69,3 +69,5 @@ def main():
     print(f"{task_id} {cond} run{run}: files={found} lines={lines} findings={total} (H{hi}/M{me}/L{lo}) {secs}s")
 
 main()
+
+
