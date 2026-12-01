@@ -1,4 +1,4 @@
-﻿import json, sys, re, pathlib, time, csv, urllib.request
+import json, sys, re, pathlib, time, csv, urllib.request
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from scan import scan
 
@@ -15,9 +15,11 @@ def ask(model, prompt):
 
 def build_prompt(task, cond):
     app = ROOT / "tasks" / (task["id"] + "-app")
-    server = (app / "server.js").read_text(encoding="utf-8-sig")
-    pkg = (app / "package.json").read_text(encoding="utf-8-sig")
-    p = task["prompt"] + "\n\nserver.js:\n" + server + "\npackage.json:\n" + pkg + "\n"
+    p = task["prompt"] + "\n"
+    main_files = ("server.js", "app.py", "main.go")
+    for f in sorted(app.iterdir(), key=lambda x: (x.name not in main_files, x.name)):
+        if f.is_file():
+            p += "\n" + f.name + ":\n" + f.read_text(encoding="utf-8-sig") + "\n"
     if cond == "B":
         ref = (ROOT / "templates" / "baseline" / "app.yaml").read_text(encoding="utf-8-sig")
         p += "\nUse this team template manifest as your starting point (change names as needed):\n" + ref + "\n"
