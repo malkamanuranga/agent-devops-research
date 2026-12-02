@@ -1,0 +1,5 @@
+{
+  "train": ["task-01", "task-02"],
+  "held_out": ["task-03"],
+  "note": "Templates may be tuned on train tasks only. Held-out tasks are used for final evaluation."
+}
