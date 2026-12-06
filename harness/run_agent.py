@@ -26,6 +26,8 @@ def build_prompt(task, cond):
     elif cond == "C":
         ref = (ROOT / "templates" / "secure" / "app.yaml").read_text(encoding="utf-8-sig")
         p += "\nUse this team template manifest as your starting point (change names as needed):\n" + ref + "\n"
+    if cond == "D":
+        p += "\nFollow Kubernetes security best practices.\n"
     p += ("\nReply with files only. For each file write a line '### FILE: <relative path>' "
           "followed by a fenced code block with the full content. "
           "Required files: Dockerfile, k8s/app.yaml, .github/workflows/ci.yml.\n")
