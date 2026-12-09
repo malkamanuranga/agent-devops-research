@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the pilot paper and this repository."
+title: "agent-devops-research"
+type: software
+authors:
+  - family-names: "Manuranga"
+    given-names: "Malka"
+    orcid: "https://orcid.org/0009-0004-9208-7525"
+repository-code: "https://github.com/malkamanuranga/agent-devops-research"
+license: MIT
+url: "https://doi.org/10.5281/zenodo.24526784"
+abstract: "Evaluating secure-by-default deployment templates with LLM coding agents acting as simulated developers. Follow-up to the pilot preprint at the URL above."
